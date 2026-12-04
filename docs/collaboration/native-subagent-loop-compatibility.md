@@ -26,8 +26,31 @@ are different surfaces. Versioned Codex releases [C6/C7/C8] describe CLI 0.156.0
 September 22 (0.156.0) and September 29 (0.159.0/0.159.1), 2026. C4 is navigation
 only and may omit CLI release entries. Recheck versions before use.
 
+As of the 2026-12-03 refresh, Codex's own changelog [C9] documents CLI
+releases through 0.173.0 (dated 2026-12-02) — documentation only; no local
+re-probe was run, so the installed version above may still be older.
+Claude Code's own changelog [L5] was unreadable at the 2026-10-01 baseline
+(binary absent from PATH); it is now a large documented surface covering
+hooks, `isolation:worktree`, background sessions and resume — still
+Inferred, not Verified, since no fixture has exercised it on this machine.
+
 No complete eight-stage live certification is issued here. A later partial
 probe must name exactly the tested primitives and keep the other stages Unknown.
+
+## Refresh log
+
+**2026-12-03 refresh** (case-0006, DA-2026-12-03-01): re-checked each
+tool's own current documentation for dated changes since 2026-10-01. Two
+cells gained new Inferred grounds (Codex Stage 7; Claude Code generally,
+previously untested here) — see the Codex, Claude Code, and Grok Build
+subsections below and `docs/spike/case-0006-native-subagent-compatibility-refresh/evidence/research.md`
+for the full per-tool record including what could *not* be read: Grok
+Build's changelog (HTTP 403/404 on every official URL tried) and Cursor's
+2026-11-07 through 2026-12-03 window (not found in the fetched pages). No
+live-status cell changed — a documentation delta is not a fixture run.
+`docs.x.ai/build/*` now 301-redirects to `docs.grok.com/build/*`; existing
+G-series citations below still resolve through that redirect as of
+2026-12-03.
 
 ## Per-stage coverage matrix
 
@@ -46,7 +69,7 @@ contracts (agreement, phase discipline, findings and Director close).
 | 4 Tests/evidence/self-review | A/R commands | A/R commands | A/R commands | A/R commands | A/R commands | A/R commands |
 | 5 Independent review | N+C1 fresh input; A allowlist | N+L1 ordinary child; A allowlist | N+U1 clean input; A allowlist | N+G1 fresh input; A allowlist | A+H1 fresh session; U fleet input | N+T1 fresh input; A allowlist |
 | 6 Finding correction | N+C1 follow-up; A/R lifecycle | N+L1 resume; A/R | N+U1 dispatch; A/R | N+G1,G3 dispatch/resume; A/R | A+H1,H3 dispatch; A/R | N+T1 message; A/R |
-| 7 Continuation/recovery | N+C1 active wait; U idle/exit wake | N+L1 background handback; U exit wake | N+U2 bounded hook; U exit wake | X+G4 passive-hook continuation; A+G3 manual resume | N+H2 bounded stop; U exit wake | N+T3 stop continuation; U exit wake |
+| 7 Continuation/recovery | N+C1 active wait; N+C9 agent-tree suspend/recover (2026-11-20, untested); U idle/exit wake | N+L1 background handback; N+L5 Interrupt hook event (2026-12-03, untested); U exit wake | N+U2 bounded hook; U exit wake | X+G4 passive-hook continuation; A+G3 manual resume | N+H2 bounded stop; U exit wake | N+T3 stop continuation; N+T5 `continuation_active` Stop-hook field (2026-11-11, untested); U exit wake |
 | 8 Director close/lifecycle | A/R human | A/R human | A/R human | A/R human | A/R human | A/R human |
 
 The per-cell A work cannot be inferred from N. Stage 7 includes tests with parent
@@ -110,6 +133,9 @@ or open the prepared Git worktree [C2]. For review, dispatch another fresh child
 with only the allowlist. Recover recorded child/session IDs before follow-up;
 CLI help discovery/queue is a separate untested surface. Check installed help
 and [C3/C4] rather than assuming desktop and CLI parity. A fork fails independence.
+A 2026-11-20 release documents "graceful agent-tree suspension and recovery" [C9];
+treat it as an untested Stage 7 candidate, not a resolved idle/exit-wake guarantee,
+until a fixture exercises it.
 
 ### Claude Code
 
@@ -121,6 +147,11 @@ the default branch. Resume the recorded agent ID where supported; agent-type and
 version restrictions apply. Experimental teams are optional and not this baseline;
 resuming their parent does not restore in-process teammates [L2]. Background
 completion and hook transcript paths [L3] require recorded observation, not trust.
+The changelog [L5] now documents an `Interrupt` hook event, `agentId`/`tool_use_id`
+on hook payloads, and a `SubagentStop` fix that waits for the last reply; these
+refine hook-based evidence but do not by themselves establish wake-after-exit.
+Agent teams gained more lifecycle hooks in this window (`TaskCompleted`, inbox
+messaging) but remain outside this baseline per L2 above.
 
 ### Cursor
 
@@ -144,6 +175,12 @@ hooks ignore stdout and do not schedule a next task; only the documented blockin
 hook can gate its applicable operation [G4]. After completion, have the active
 parent inspect artifacts or manually reopen the recorded session. Do not invent
 a `SubagentStop` continuation response. Existing Build entitlement is unconfirmed.
+As of 2026-12-03, `docs.x.ai/build/*` redirects (301) to `docs.grok.com/build/*`;
+the redirected subagents page now names three built-in subagent types
+(`general-purpose`, `explore` read-only, `plan` no shell/no edits) not recorded
+in the 2026-10-01 baseline. The changelog at `x.ai/changelog/build` could not be
+read on 2026-12-03 (403/404 on every official URL tried); treat any dated claim
+about Grok Build past 2026-10-01 as unconfirmed until that page is reachable again.
 
 ### GitHub Copilot
 
@@ -165,7 +202,11 @@ selection [T2]. Request a separate fresh Reviewer with the allowlist; do not sen
 shared transcripts. Record known child IDs, then use native messaging/idle-child
 wake only for those known children. If discovery/resume is unavailable, reopen
 from the artifact manifest manually. Optional Stop continuation [T3] does not
-establish parent wake after client exit. Confirm plan/quota coverage [T4] first.
+establish parent wake after client exit; a 2026-11-11 release adds a
+`continuation_active` field to the Stop hook's JSON input [T5], refining but not
+resolving that gap. Confirm plan/quota coverage [T4] first. Git worktree and
+branch selection merged into one menu in 2026-11 releases [T2]; re-verify the
+exact selection flow before relying on this guide's wording.
 
 ## Completion handling and graceful recovery
 
@@ -195,9 +236,14 @@ the work plan; then synchronize backlog disposition and linked records.
 
 ## Official source register
 
-Retrieved 2026-10-01; URLs are capability grounds, not live results. Revisit them
-when the surface/version changes; do not copy release facts to another surface.
+Retrieved 2026-10-01 unless marked 2026-12-03 below; URLs are capability grounds,
+not live results. Revisit them when the surface/version changes; do not copy
+release facts to another surface.
 
+- C9 (retrieved 2026-12-03; CLI 0.171.0 entry, dated 2026-11-20; page redirects
+  from https://developers.openai.com/codex/changelog): https://learn.chatgpt.com/docs/changelog
+- L5 (retrieved 2026-12-03; changelog, read through version 2.1.335 dated 2026-12-03): https://code.claude.com/docs/en/changelog
+- T5 (retrieved 2026-12-03; CLI v1.5.6 changelog entry, dated 2026-11-11): https://antigravity.google/docs/changelog
 - C1: https://learn.chatgpt.com/docs/agent-configuration/subagents
 - C2: https://learn.chatgpt.com/docs/environments/git-worktrees
 - C3: https://learn.chatgpt.com/docs/reference/troubleshooting
