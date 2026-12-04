@@ -90,7 +90,9 @@ fixture runs) unchanged, since a documentation delta is not a fixture run.
 - Remaining live-fixture and partial-coverage gaps remain deferred; this
   close authorizes publication of the completed refresh, not additional
   implementation.
-- PR: recorded below once opened.
+- PR: https://github.com/nn0cl/llm-loop-project-template/pull/25 (existing
+  PR for this branch; the refresh commit was pushed to it rather than
+  opening a second PR).
 
 ## Links
 

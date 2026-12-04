@@ -98,6 +98,10 @@ as named) are listed in the review record itself.
   remain open and are not resolved by this close.
 - This close authorizes committing, pushing, and opening a pull request
   for the files listed in Preflight Validation above.
+- PR: https://github.com/nn0cl/llm-loop-project-template/pull/25 (the
+  existing open PR for this branch; the refresh commit was pushed to it
+  rather than opening a second PR, and its description now records both
+  WP-0027's original work and this WP-0028 refresh).
 
 ## Risks
 Documentation deltas are not fixture evidence; two newly identified
